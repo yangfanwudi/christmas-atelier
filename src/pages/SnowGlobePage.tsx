@@ -3,10 +3,10 @@ import { useLocation, useSearchParams } from 'react-router-dom';
 import {
   Check,
   Copy,
+  Disc3,
   Flame,
   Gift,
   Music,
-  RefreshCw,
   Share2,
   Snowflake,
   Sparkles,
@@ -210,28 +210,41 @@ export function SnowGlobePage() {
 
                 <button
                   type="button"
+                  onClick={() => audioEngine.toggleBgm()}
+                  className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2.5 text-xs font-medium transition ${
+                    audio.bgmOn
+                      ? 'border-[#7de2a7] bg-[#1e5c40]/45 text-[#aef5c9]'
+                      : 'border-white/15 bg-white/5 text-[#faf3e6]/80 hover:text-white'
+                  }`}
+                >
+                  <Disc3 className={`h-3.5 w-3.5 ${audio.bgmOn ? 'animate-spin' : ''}`} style={{ animationDuration: '4s' }} />
+                  <span>{audio.bgmOn ? '钢琴轻音乐中' : '背景轻音乐'}</span>
+                </button>
+
+                <button
+                  type="button"
                   onClick={() => audioEngine.toggleMusicBox(config.melody)}
-                  className={`inline-flex items-center gap-1.5 rounded-full border px-4 py-2.5 text-xs font-medium transition ${
+                  className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2.5 text-xs font-medium transition ${
                     audio.musicOn
                       ? 'border-[#f7d683] bg-[#e2b055]/25 text-[#f7d683]'
                       : 'border-white/15 bg-white/5 text-[#faf3e6]/80 hover:text-white'
                   }`}
                 >
                   <Music className="h-3.5 w-3.5" />
-                  <span>{audio.musicOn ? '八音盒演奏中' : '开启八音盒'}</span>
+                  <span>{audio.musicOn ? '八音盒循环中' : '开启八音盒'}</span>
                 </button>
 
                 <button
                   type="button"
                   onClick={() => audioEngine.toggleFireplace()}
-                  className={`inline-flex items-center gap-1.5 rounded-full border px-4 py-2.5 text-xs font-medium transition ${
+                  className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2.5 text-xs font-medium transition ${
                     audio.fireplaceOn
                       ? 'border-[#e8823a] bg-[#e8823a]/25 text-[#ffb980]'
                       : 'border-white/15 bg-white/5 text-[#faf3e6]/80 hover:text-white'
                   }`}
                 >
                   <Flame className="h-3.5 w-3.5" />
-                  <span>{audio.fireplaceOn ? '壁炉噼啪中' : '开启壁炉声'}</span>
+                  <span>{audio.fireplaceOn ? '壁炉木柴燃烧中' : '真实壁炉声'}</span>
                 </button>
               </div>
 

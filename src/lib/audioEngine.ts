@@ -1,91 +1,68 @@
 /**
- * Zero-dependency procedural Web Audio API soundscape engine:
- * - Warm crackling Christmas fireplace (brown noise rumble + stochastic ember pops)
- * - Crystalline metal-tine Music Box playing 4 public-domain holiday melodies
- * - Interactive sparkle chimes for globe shakes & ornament unwrapping
+ * Real studio-recorded audio engine for Christmas Atelier 2026:
+ * - Fireplace: real CC0 wood-hearth crackling seamless loop (/audio/fireplace.mp3)
+ * - Background Music (BGM): warm solo piano Silent Night seamless loop (/audio/bgm-piano.mp3)
+ * - Music Box / Holiday Melodies: 4 real continuous-looping MP3 tracks that NEVER stop on their own
+ * - Interactive Chime SFX: real shimmering bar chimes (/audio/sfx-chime.mp3)
  */
 import type { MelodyId } from './ornaments';
 
-type NoteStep = [midi: number | null, beats: number];
-
-const MELODIES: Record<MelodyId, { bpm: number; notes: NoteStep[] }> = {
-  silent_night: {
-    bpm: 96,
-    notes: [
-      [67, 1.5], [69, 0.5], [67, 1], [64, 3],
-      [67, 1.5], [69, 0.5], [67, 1], [64, 3],
-      [74, 2], [74, 1], [71, 3],
-      [72, 2], [72, 1], [67, 3],
-      [69, 2], [69, 1], [72, 1.5], [71, 0.5], [69, 1],
-      [67, 1.5], [69, 0.5], [67, 1], [64, 3],
-      [74, 2], [74, 1], [77, 1.5], [74, 0.5], [71, 1],
-      [72, 3], [76, 3],
-      [72, 1.5], [67, 0.5], [64, 1], [67, 1.5], [65, 0.5], [62, 1],
-      [60, 4], [null, 2],
-    ],
-  },
-  jingle_bells: {
-    bpm: 138,
-    notes: [
-      [64, 1], [64, 1], [64, 2],
-      [64, 1], [64, 1], [64, 2],
-      [64, 1], [67, 1], [60, 1.5], [62, 0.5], [64, 4],
-      [65, 1], [65, 1], [65, 1.5], [65, 0.5],
-      [65, 1], [64, 1], [64, 1], [64, 0.5], [64, 0.5],
-      [64, 1], [62, 1], [62, 1], [64, 1], [62, 2], [67, 2],
-      [64, 1], [64, 1], [64, 2],
-      [64, 1], [64, 1], [64, 2],
-      [64, 1], [67, 1], [60, 1.5], [62, 0.5], [64, 4],
-      [65, 1], [65, 1], [65, 1.5], [65, 0.5],
-      [65, 1], [64, 1], [64, 1], [64, 0.5], [64, 0.5],
-      [67, 1], [67, 1], [65, 1], [62, 1], [60, 4],
-    ],
-  },
-  we_wish: {
-    bpm: 126,
-    notes: [
-      [62, 1],
-      [67, 1], [67, 0.5], [69, 0.5], [67, 0.5], [66, 0.5],
-      [64, 1], [64, 1], [64, 1],
-      [69, 1], [69, 0.5], [71, 0.5], [69, 0.5], [67, 0.5],
-      [66, 1], [62, 1], [62, 1],
-      [71, 1], [71, 0.5], [72, 0.5], [71, 0.5], [69, 0.5],
-      [67, 1], [64, 1], [62, 0.5], [62, 0.5],
-      [64, 1], [69, 1], [66, 1], [67, 2], [null, 1],
-    ],
-  },
-  deck_halls: {
-    bpm: 132,
-    notes: [
-      [72, 1.5], [71, 0.5], [69, 1], [67, 1],
-      [65, 1], [67, 1], [69, 1], [65, 1],
-      [67, 0.5], [69, 0.5], [70, 0.5], [67, 0.5], [69, 1.5], [67, 0.5],
-      [65, 1], [64, 1], [65, 2],
-      [72, 1.5], [71, 0.5], [69, 1], [67, 1],
-      [65, 1], [67, 1], [69, 1], [65, 1],
-      [67, 0.5], [69, 0.5], [70, 0.5], [67, 0.5], [69, 1.5], [67, 0.5],
-      [65, 1], [64, 1], [65, 2],
-    ],
-  },
+const MELODY_TRACKS: Record<MelodyId, string> = {
+  silent_night: '/audio/musicbox-antique.mp3',
+  we_wish: '/audio/musicbox-waltz.mp3',
+  jingle_bells: '/audio/musicbox-jingle.mp3',
+  deck_halls: '/audio/musicbox-jazzy.mp3',
 };
 
-function midiToFreq(midi: number): number {
-  return 440 * Math.pow(2, (midi - 69) / 12);
+const BGM_SRC = '/audio/bgm-piano.mp3';
+const FIREPLACE_SRC = '/audio/fireplace.mp3';
+const CHIME_SRC = '/audio/sfx-chime.mp3';
+
+function fadeVolume(audio: HTMLAudioElement, target: number, durationMs = 450, onDone?: () => void) {
+  const start = audio.volume;
+  const startTime = performance.now();
+  const step = (now: number) => {
+    const p = Math.min(1, (now - startTime) / durationMs);
+    audio.volume = Math.max(0, Math.min(1, start + (target - start) * p));
+    if (p < 1) {
+      requestAnimationFrame(step);
+    } else {
+      onDone?.();
+    }
+  };
+  requestAnimationFrame(step);
 }
 
 class HolidayAudioEngine {
-  private ctx: AudioContext | null = null;
-  private fireplaceGain: GainNode | null = null;
-  private fireplaceNoise: AudioBufferSourceNode | null = null;
-  private crackleTimer: number | null = null;
-  private fireplaceOn = false;
+  private bgmAudio: HTMLAudioElement | null = null;
+  private musicAudio: HTMLAudioElement | null = null;
+  private fireplaceAudio: HTMLAudioElement | null = null;
 
-  private musicTimer: number | null = null;
+  private bgmOn = false;
   private musicOn = false;
+  private fireplaceOn = false;
   private currentMelody: MelodyId = 'silent_night';
-  private stepIdx = 0;
+  private loadedMelodySrc = '';
 
   private listeners = new Set<() => void>();
+
+  constructor() {
+    if (typeof document !== 'undefined') {
+      // Watchdog: ensure looping tracks resume seamlessly if browser briefly paused background tab
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState !== 'visible') return;
+        if (this.musicOn && this.musicAudio?.paused) {
+          void this.musicAudio.play().catch(() => {});
+        }
+        if (this.bgmOn && this.bgmAudio?.paused) {
+          void this.bgmAudio.play().catch(() => {});
+        }
+        if (this.fireplaceOn && this.fireplaceAudio?.paused) {
+          void this.fireplaceAudio.play().catch(() => {});
+        }
+      });
+    }
+  }
 
   subscribe(fn: () => void): () => void {
     this.listeners.add(fn);
@@ -98,103 +75,105 @@ class HolidayAudioEngine {
 
   getState() {
     return {
+      bgmOn: this.bgmOn,
       fireplaceOn: this.fireplaceOn,
       musicOn: this.musicOn,
       currentMelody: this.currentMelody,
     };
   }
 
-  ensureContext(): AudioContext | null {
-    if (typeof window === 'undefined') return null;
-    if (!this.ctx) {
-      const AC = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-      if (!AC) return null;
-      this.ctx = new AC();
-    }
-    if (this.ctx.state === 'suspended') {
-      void this.ctx.resume();
-    }
-    return this.ctx;
-  }
-
-  /** Play a single crystalline music-box tine note */
-  playTineNote(midi: number, volume = 0.14, delaySec = 0) {
-    const ctx = this.ensureContext();
-    if (!ctx) return;
-    const now = ctx.currentTime + delaySec;
-    const freq = midiToFreq(midi);
-
-    const master = ctx.createGain();
-    master.gain.setValueAtTime(0.0001, now);
-    master.gain.exponentialRampToValueAtTime(volume, now + 0.012);
-    master.gain.exponentialRampToValueAtTime(0.0001, now + 1.85);
-    master.connect(ctx.destination);
-
-    // Warm fundamental sine
-    const osc1 = ctx.createOscillator();
-    osc1.type = 'sine';
-    osc1.frequency.setValueAtTime(freq, now);
-    osc1.connect(master);
-
-    // Metallic music-box bell partial (2.756x overtone, fast decay)
-    const overtoneGain = ctx.createGain();
-    overtoneGain.gain.setValueAtTime(0.0001, now);
-    overtoneGain.gain.exponentialRampToValueAtTime(volume * 0.28, now + 0.006);
-    overtoneGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.35);
-    overtoneGain.connect(ctx.destination);
-
-    const osc2 = ctx.createOscillator();
-    osc2.type = 'triangle';
-    osc2.frequency.setValueAtTime(freq * 2.0, now);
-    osc2.connect(overtoneGain);
-
-    osc1.start(now);
-    osc2.start(now);
-    osc1.stop(now + 1.9);
-    osc2.stop(now + 0.4);
-  }
-
-  /** Sparkle chime when shaking snow globe or hanging an ornament */
-  playShakeChime() {
-    const notes = [72, 76, 79, 84, 88];
-    const picked = notes.sort(() => Math.random() - 0.5).slice(0, 3);
-    picked.forEach((n, i) => this.playTineNote(n, 0.085, i * 0.065));
-  }
-
-  /** Warm celebratory arpeggio when unwrapping a secret note */
-  playUnwrapChime() {
-    [64, 67, 71, 76, 79].forEach((n, i) => this.playTineNote(n, 0.11, i * 0.08));
-  }
-
-  /** Play a short preview snippet of a melody (e.g. when opening a letter) */
-  playSnippet(melody: MelodyId) {
-    const song = MELODIES[melody] || MELODIES.silent_night;
-    const secPerBeat = 60 / song.bpm;
-    let offset = 0;
-    for (const [midi, beats] of song.notes.slice(0, 8)) {
-      if (midi !== null) {
-        this.playTineNote(midi + 12, 0.09, offset);
+  private createLoopingAudio(src: string, isActive: () => boolean): HTMLAudioElement {
+    const a = new Audio(src);
+    a.loop = true;
+    a.preload = 'auto';
+    a.volume = 0;
+    // Extra safety net: if any mobile browser misses native loop, restart immediately!
+    a.addEventListener('ended', () => {
+      if (isActive()) {
+        a.currentTime = 0;
+        void a.play().catch(() => {});
       }
-      offset += beats * secPerBeat;
-    }
+    });
+    return a;
   }
 
-  setMusicBox(on: boolean, melody?: MelodyId) {
-    if (melody) {
-      this.currentMelody = melody;
-      this.stepIdx = 0;
-    }
-    if (on === this.musicOn && !melody) return;
+  /** Toggle cozy warm solo-piano Christmas background music (auto-pauses Music Box to avoid clash) */
+  setBgm(on: boolean) {
+    if (typeof window === 'undefined') return;
+    if (on === this.bgmOn) return;
 
-    if (this.musicTimer !== null) {
-      window.clearTimeout(this.musicTimer);
-      this.musicTimer = null;
-    }
-
-    this.musicOn = on;
     if (on) {
-      this.ensureContext();
-      this.scheduleNextNote();
+      // Pause music box smoothly so two melodies don't clash
+      if (this.musicOn) this.setMusicBox(false);
+      if (!this.bgmAudio) {
+        this.bgmAudio = this.createLoopingAudio(BGM_SRC, () => this.bgmOn);
+      }
+      this.bgmOn = true;
+      this.bgmAudio.volume = 0.02;
+      void this.bgmAudio
+        .play()
+        .then(() => {
+          if (this.bgmAudio && this.bgmOn) fadeVolume(this.bgmAudio, 0.36, 650);
+        })
+        .catch(() => {
+          this.bgmOn = false;
+          this.emit();
+        });
+    } else {
+      this.bgmOn = false;
+      const a = this.bgmAudio;
+      if (a) {
+        fadeVolume(a, 0, 350, () => {
+          if (!this.bgmOn) a.pause();
+        });
+      }
+    }
+    this.emit();
+  }
+
+  toggleBgm() {
+    this.setBgm(!this.bgmOn);
+  }
+
+  /** Continuous real Music Box / Holiday melody player — loops nonstop until explicitly turned off */
+  setMusicBox(on: boolean, melody?: MelodyId) {
+    if (typeof window === 'undefined') return;
+    const nextMelody = melody ?? this.currentMelody;
+    const targetSrc = MELODY_TRACKS[nextMelody] || MELODY_TRACKS.silent_night;
+    const melodyChanged = nextMelody !== this.currentMelody || targetSrc !== this.loadedMelodySrc;
+    this.currentMelody = nextMelody;
+
+    if (on) {
+      // Gently pause background piano so melodies don't clash
+      if (this.bgmOn) this.setBgm(false);
+
+      if (!this.musicAudio || melodyChanged) {
+        if (this.musicAudio) {
+          this.musicAudio.pause();
+        }
+        this.musicAudio = this.createLoopingAudio(targetSrc, () => this.musicOn);
+        this.loadedMelodySrc = targetSrc;
+      }
+
+      this.musicOn = true;
+      this.musicAudio.volume = 0.02;
+      void this.musicAudio
+        .play()
+        .then(() => {
+          if (this.musicAudio && this.musicOn) fadeVolume(this.musicAudio, 0.52, 500);
+        })
+        .catch(() => {
+          this.musicOn = false;
+          this.emit();
+        });
+    } else {
+      this.musicOn = false;
+      const a = this.musicAudio;
+      if (a) {
+        fadeVolume(a, 0, 350, () => {
+          if (!this.musicOn) a.pause();
+        });
+      }
     }
     this.emit();
   }
@@ -207,90 +186,40 @@ class HolidayAudioEngine {
     this.setMusicBox(!this.musicOn, melody);
   }
 
-  private scheduleNextNote() {
-    if (!this.musicOn) return;
-    const song = MELODIES[this.currentMelody] || MELODIES.silent_night;
-    const [midi, beats] = song.notes[this.stepIdx % song.notes.length];
-    this.stepIdx = (this.stepIdx + 1) % song.notes.length;
-
-    if (midi !== null) {
-      this.playTineNote(midi + 12, 0.11);
-      // Soft octave-lower warmth on downbeats
-      if (beats >= 2) {
-        this.playTineNote(midi, 0.045);
-      }
-    }
-
-    const ms = Math.max(120, (60 / song.bpm) * beats * 1000);
-    this.musicTimer = window.setTimeout(() => this.scheduleNextNote(), ms);
+  /** Start playing the selected melody continuously (never cuts off after a few seconds!) */
+  playSnippet(melody: MelodyId) {
+    this.setMusicBox(true, melody);
   }
 
+  /** Toggle real recorded crackling wood fireplace loop (layers warmly over BGM or Music Box!) */
   setFireplace(on: boolean) {
+    if (typeof window === 'undefined') return;
     if (on === this.fireplaceOn) return;
-    this.fireplaceOn = on;
 
     if (on) {
-      const ctx = this.ensureContext();
-      if (!ctx) {
-        this.fireplaceOn = false;
-        this.emit();
-        return;
+      if (!this.fireplaceAudio) {
+        this.fireplaceAudio = this.createLoopingAudio(FIREPLACE_SRC, () => this.fireplaceOn);
       }
-
-      // 4-second looping warm brown noise buffer
-      const bufferSize = ctx.sampleRate * 4;
-      const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
-      const data = buffer.getChannelData(0);
-      let lastOut = 0;
-      for (let i = 0; i < bufferSize; i++) {
-        const white = Math.random() * 2 - 1;
-        lastOut = (lastOut + 0.025 * white) / 1.025;
-        data[i] = lastOut * 2.8;
-      }
-
-      const noise = ctx.createBufferSource();
-      noise.buffer = buffer;
-      noise.loop = true;
-
-      const lowpass = ctx.createBiquadFilter();
-      lowpass.type = 'lowpass';
-      lowpass.frequency.value = 260;
-
-      const gain = ctx.createGain();
-      gain.gain.setValueAtTime(0.001, ctx.currentTime);
-      gain.gain.linearRampToValueAtTime(0.24, ctx.currentTime + 0.8);
-
-      noise.connect(lowpass);
-      lowpass.connect(gain);
-      gain.connect(ctx.destination);
-      noise.start();
-
-      this.fireplaceNoise = noise;
-      this.fireplaceGain = gain;
-      this.scheduleCrackle();
+      this.fireplaceOn = true;
+      this.fireplaceAudio.volume = 0.02;
+      void this.fireplaceAudio
+        .play()
+        .then(() => {
+          if (this.fireplaceAudio && this.fireplaceOn) fadeVolume(this.fireplaceAudio, 0.62, 700);
+        })
+        .catch(() => {
+          this.fireplaceOn = false;
+          this.emit();
+        });
     } else {
-      if (this.crackleTimer !== null) {
-        window.clearTimeout(this.crackleTimer);
-        this.crackleTimer = null;
+      this.fireplaceOn = false;
+      const a = this.fireplaceAudio;
+      if (a) {
+        fadeVolume(a, 0, 420, () => {
+          if (!this.fireplaceOn) a.pause();
+        });
       }
-      if (this.fireplaceGain && this.ctx) {
-        const g = this.fireplaceGain;
-        const n = this.fireplaceNoise;
-        g.gain.linearRampToValueAtTime(0.0001, this.ctx.currentTime + 0.35);
-        window.setTimeout(() => {
-          try {
-            n?.stop();
-            n?.disconnect();
-            g.disconnect();
-          } catch {
-            // ignore
-          }
-        }, 420);
-      }
-      this.fireplaceNoise = null;
-      this.fireplaceGain = null;
     }
-
     this.emit();
   }
 
@@ -298,38 +227,22 @@ class HolidayAudioEngine {
     this.setFireplace(!this.fireplaceOn);
   }
 
-  private scheduleCrackle() {
-    if (!this.fireplaceOn || !this.ctx) return;
-    const ctx = this.ctx;
-    const now = ctx.currentTime;
+  /** Real shimmering bar-chimes SFX for globe shake or hanging an ornament */
+  playShakeChime() {
+    if (typeof window === 'undefined') return;
+    const sfx = new Audio(CHIME_SRC);
+    sfx.volume = 0.42;
+    sfx.playbackRate = 0.94 + Math.random() * 0.14;
+    void sfx.play().catch(() => {});
+  }
 
-    // Short sharp wood-pop impulse filtered through bandpass
-    const len = Math.floor(ctx.sampleRate * 0.028);
-    const buf = ctx.createBuffer(1, len, ctx.sampleRate);
-    const ch = buf.getChannelData(0);
-    for (let i = 0; i < len; i++) {
-      const env = Math.pow(1 - i / len, 3.2);
-      ch[i] = (Math.random() * 2 - 1) * env;
-    }
-
-    const src = ctx.createBufferSource();
-    src.buffer = buf;
-
-    const filter = ctx.createBiquadFilter();
-    filter.type = 'bandpass';
-    filter.frequency.value = 1400 + Math.random() * 2200;
-    filter.Q.value = 1.6;
-
-    const gain = ctx.createGain();
-    gain.gain.value = 0.05 + Math.random() * 0.11;
-
-    src.connect(filter);
-    filter.connect(gain);
-    gain.connect(ctx.destination);
-    src.start(now);
-
-    const nextMs = 140 + Math.random() * 950;
-    this.crackleTimer = window.setTimeout(() => this.scheduleCrackle(), nextMs);
+  /** Celebratory shimmering chime when unwrapping a secret letter */
+  playUnwrapChime() {
+    if (typeof window === 'undefined') return;
+    const sfx = new Audio(CHIME_SRC);
+    sfx.volume = 0.5;
+    sfx.playbackRate = 1.05;
+    void sfx.play().catch(() => {});
   }
 }
 

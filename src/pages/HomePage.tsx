@@ -237,6 +237,9 @@ export function HomePage() {
         <p className="mt-1.5">
           冬日手作，纯净无广告 · 愿你在这个十二月收获满树热腾腾的悄悄话 🎄
         </p>
+        <p className="mt-2 text-[10px] text-[#faf3e6]/35">
+          Audio Credits: Fireplace &amp; Antique Music Box (CC0: silencyo, NoOneIsReal, thulitt) · Holiday Piano &amp; Carols (CC BY 4.0: Kevin MacLeod, pjcohen)
+        </p>
       </footer>
     </main>
   );

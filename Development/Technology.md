@@ -4,6 +4,24 @@
 
 ---
 
+## v1.12 - 真实实录音频系统（壁炉/轻音乐/不间断八音盒）与 CI 工作流
+
+- **音频资产（`public/audio/`，均经 `ffmpeg` 响度均衡与无缝交叉淡变母带处理）**：
+  - `fireplace.mp3`（CC0 1.0，融合 `silencyo` 与 `NoOneIsReal` 真实木柴壁炉噼啪声，42s 首尾交叉淡变无缝循环）
+  - `bgm-piano.mp3`（CC BY 4.0，Kevin MacLeod《Silent Night》暖冬独奏钢琴背景轻音乐）
+  - `musicbox-antique.mp3`（CC0 1.0，`thulitt` 古董手摇金属八音盒实录，裁除首尾静音无缝循环）
+  - `musicbox-waltz.mp3`（CC BY 4.0，Kevin MacLeod 八音盒 × 大提琴圣诞圆舞曲）
+  - `musicbox-jingle.mp3`（CC BY 4.0，Kevin MacLeod 欢快圣诞经典）
+  - `musicbox-jazzy.mp3`（CC BY 4.0，Kevin MacLeod《Nouvelle Noël》爵士圣诞铃音）
+  - `sfx-chime.mp3`（CC BY 4.0，`pjcohen` 真实清脆金属风铃扫弦音效）
+- **音频引擎重构（`src/lib/audioEngine.ts`）**：
+  - 放弃合成器单调脉冲与易被浏览器节流的 `setTimeout` 音序器，改为三路独立真实音频轨（`轻音乐 BGM` / `八音盒` / `真实壁炉`）：
+    - `轻音乐` 与 `八音盒` 互斥防串音，`真实壁炉` 可与任意音乐叠加；
+    - 全轨启用 `audio.loop = true` + `ended` 兜底重播 + `visibilitychange` 切回前台恢复守护，修复八音盒播放片刻自停问题；点击挂件信纸或切换曲目均持续无缝循环，直至用户主动关闭。
+- **自动化工作流**：新增 `.github/workflows/deploy.yml`（推送 `main` 分支自动执行构建与条件化 Cloudflare Pages 部署）。
+
+---
+
 ## v1.11 - 3D 电子雪景球电影级写实渲染升级
 
 - **新增模块**：

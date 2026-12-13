@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Flame, Music, Sparkles, TreePine, Printer, Snowflake } from 'lucide-react';
+import { Disc3, Flame, Music, Sparkles, TreePine, Printer, Snowflake } from 'lucide-react';
 import { audioEngine } from '../lib/audioEngine';
 
 export function TopNav() {
@@ -60,33 +60,47 @@ export function TopNav() {
           })}
         </nav>
 
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-1 sm:gap-1.5">
+          <button
+            type="button"
+            onClick={() => audioEngine.toggleBgm()}
+            title={audio.bgmOn ? '关闭暖冬钢琴背景音乐' : '开启暖冬钢琴背景轻音乐'}
+            className={`flex h-8 items-center gap-1 rounded-full border px-2 text-xs transition-all sm:px-2.5 ${
+              audio.bgmOn
+                ? 'border-[#7de2a7]/70 bg-[#1e5c40]/45 text-[#aef5c9]'
+                : 'border-white/15 bg-white/5 text-[#faf3e6]/70 hover:border-[#7de2a7]/45 hover:text-[#faf3e6]'
+            }`}
+          >
+            <Disc3 className={`h-3.5 w-3.5 ${audio.bgmOn ? 'animate-spin' : ''}`} style={{ animationDuration: '4s' }} />
+            <span className="hidden lg:inline">轻音乐</span>
+          </button>
+
           <button
             type="button"
             onClick={() => audioEngine.toggleMusicBox()}
-            title={audio.musicOn ? '关闭八音盒' : '开启圣诞八音盒'}
-            className={`flex h-8 items-center gap-1 rounded-full border px-2.5 text-xs transition-all ${
+            title={audio.musicOn ? '关闭古董八音盒（循环中）' : '开启古董八音盒（循环播放）'}
+            className={`flex h-8 items-center gap-1 rounded-full border px-2 text-xs transition-all sm:px-2.5 ${
               audio.musicOn
-                ? 'border-[#e2b055]/70 bg-[#e2b055]/20 text-[#f7d683]'
-                : 'border-white/15 bg-white/5 text-[#faf3e6]/70 hover:border-[#e2b055]/40 hover:text-[#faf3e6]'
+                ? 'border-[#e2b055]/75 bg-[#e2b055]/25 text-[#f7d683]'
+                : 'border-white/15 bg-white/5 text-[#faf3e6]/70 hover:border-[#e2b055]/45 hover:text-[#faf3e6]'
             }`}
           >
             <Music className={`h-3.5 w-3.5 ${audio.musicOn ? 'animate-pulse' : ''}`} />
-            <span className="hidden md:inline">八音盒</span>
+            <span className="hidden lg:inline">八音盒</span>
           </button>
 
           <button
             type="button"
             onClick={() => audioEngine.toggleFireplace()}
-            title={audio.fireplaceOn ? '关闭壁炉白噪音' : '开启壁炉噼啪声'}
-            className={`flex h-8 items-center gap-1 rounded-full border px-2.5 text-xs transition-all ${
+            title={audio.fireplaceOn ? '关闭真实壁炉木柴声' : '开启真实壁炉木柴噼啪声'}
+            className={`flex h-8 items-center gap-1 rounded-full border px-2 text-xs transition-all sm:px-2.5 ${
               audio.fireplaceOn
-                ? 'border-[#e8823a]/70 bg-[#e8823a]/25 text-[#ffb980]'
-                : 'border-white/15 bg-white/5 text-[#faf3e6]/70 hover:border-[#e8823a]/40 hover:text-[#faf3e6]'
+                ? 'border-[#e8823a]/75 bg-[#e8823a]/25 text-[#ffb980]'
+                : 'border-white/15 bg-white/5 text-[#faf3e6]/70 hover:border-[#e8823a]/45 hover:text-[#faf3e6]'
             }`}
           >
             <Flame className={`h-3.5 w-3.5 ${audio.fireplaceOn ? 'animate-pulse' : ''}`} />
-            <span className="hidden md:inline">壁炉</span>
+            <span className="hidden lg:inline">壁炉</span>
           </button>
         </div>
       </div>

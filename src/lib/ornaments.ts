@@ -250,10 +250,10 @@ export const HINT_PRESETS = [
 ];
 
 export const MELODY_OPTIONS = [
-  { id: 'silent_night', name: '平安夜 Silent Night', mood: '温柔治愈' },
-  { id: 'jingle_bells', name: '铃儿响叮当 Jingle Bells', mood: '欢快轻盈' },
-  { id: 'we_wish', name: 'We Wish You a Merry Christmas', mood: '温暖祝福' },
-  { id: 'deck_halls', name: 'Deck the Halls', mood: '复古圣诞' },
+  { id: 'silent_night', name: '古董手摇八音盒 · 圣诞颂', mood: '实录治愈' },
+  { id: 'we_wish', name: '八音盒 × 大提琴圣诞圆舞曲', mood: '温暖浪漫' },
+  { id: 'jingle_bells', name: '欢快铃儿响叮当 Jingle Bells', mood: '明快节日' },
+  { id: 'deck_halls', name: '爵士圣诞铃音 Nouvelle Noël', mood: '复古微醺' },
 ] as const;
 
 export type MelodyId = (typeof MELODY_OPTIONS)[number]['id'];

@@ -67,3 +67,14 @@ npm run cf:migrate:remote
    - 主机记录：`xmas`
    - 记录值：`<你的项目名>.pages.dev`
 3. 等待 SSL 证书自动签发生效即可上线分享！
+
+---
+
+## 开源音频署名（Audio Credits）
+
+本站所有音频均来源于公开合规的 CC0 / CC BY 4.0 开源实录资源（参考 `mayerwin/christmas-soundboard` 整理并经 `ffmpeg` 响度均衡与无缝循环剪辑）：
+
+- **真实壁炉木柴声**：`silencyo`、`NoOneIsReal`（CC0 1.0 Public Domain）
+- **古董手摇八音盒**：`thulitt`（CC0 1.0 Public Domain）
+- **暖冬钢琴轻音乐与圣诞乐曲**（*Silent Night*, *Adeste Fideles Waltz*, *Jingle Bells*, *Nouvelle Noël*）：Kevin MacLeod (`incompetech.com`, CC BY 4.0)
+- **金属风铃扫弦音效**：`pjcohen`（CC BY 4.0）

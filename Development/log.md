@@ -4,6 +4,23 @@
 
 ---
 
+## v1.12 - 真实壁炉与暖冬背景音乐升级、修复八音盒自停及 GitHub CI 部署工作流
+
+### 修改的文件
+
+- **public/audio/*.mp3**（新增 7 个经 `ffmpeg` 无缝循环与响度均衡处理的实录音频）：真实木柴噼啪壁炉（CC0）、暖冬钢琴背景轻音乐、古董手摇八音盒（CC0）、八音盒×大提琴圆舞曲、欢快铃儿响叮当、爵士圣诞铃音与真实金属风铃音效。
+- **src/lib/audioEngine.ts**：全面重构为三路真实音频流引擎（`bgmOn` / `musicOn` / `fireplaceOn`），加入淡入淡出、`ended` 与 `visibilitychange` 双重永不停播守护，彻底解决旧版合成壁炉失真与八音盒播放几秒自停的问题。
+- **src/lib/ornaments.ts / src/components/TopNav.tsx / src/pages/SnowGlobePage.tsx / src/pages/HomePage.tsx**：在导航栏与 3D 雪景球控制栏新增独立的「背景轻音乐」开关，更新曲目名称，并在页脚补充规范的 CC0 / CC BY 4.0 音频署名。
+- **.github/workflows/deploy.yml**（新增）：配置 GitHub Actions `main` 分支自动构建与 Cloudflare Pages 部署工作流。
+- **Development/Technology.md / README.md**：记录 v1.12 音频管线架构与开源音频署名清单。
+
+### 验证要点
+
+- 验证全部 7 路音频文件均可被 `ffmpeg` 正常母带生成且响应 HTTP 200，无 0 字节损坏文件。
+- 验证构建通过、真实线上部署至 `https://xmas.vocabfan.online` 并推送至 GitHub `main` 分支。
+
+---
+
 ## v1.11 - 3D 电子雪景球写实渲染与微缩场景全面重做
 
 ### 修改的文件
