@@ -30,12 +30,12 @@ export function HomePage() {
       <section className="relative overflow-hidden rounded-[28px] border border-[#e2b055]/30 bg-[#0b1c16] shadow-[0_24px_70px_rgba(0,0,0,0.6)]">
         <div className="relative grid items-center gap-6 lg:grid-cols-12">
           {/* Left Copy */}
-          <div className="relative z-10 p-6 sm:p-10 lg:col-span-6">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#e2b055]/35 bg-[#e2b055]/10 px-3.5 py-1 text-xs text-[#f7d683]">
-              <Clock className="h-3.5 w-3.5" />
+          <div className="relative z-10 p-5 sm:p-10 lg:col-span-6">
+            <div className="inline-flex max-w-full items-center gap-1.5 rounded-full border border-[#e2b055]/35 bg-[#e2b055]/10 px-3 py-1 text-[11px] text-[#f7d683] sm:gap-2 sm:px-3.5 sm:text-xs">
+              <Clock className="h-3.5 w-3.5 shrink-0" />
               {countdown.diff > 0 ? (
-                <span className="font-mono-retro">
-                  距 12/24 24:00 统一拆封还剩 {countdown.days}天 {String(countdown.hours).padStart(2, '0')}:
+                <span className="font-mono-retro truncate">
+                  距 12/24 24:00 拆封还剩 {countdown.days}天 {String(countdown.hours).padStart(2, '0')}:
                   {String(countdown.minutes).padStart(2, '0')}:{String(countdown.seconds).padStart(2, '0')}
                 </span>
               ) : (
@@ -43,21 +43,21 @@ export function HomePage() {
               )}
             </div>
 
-            <h1 className="mt-5 text-3xl font-bold leading-tight tracking-tight text-[#faf3e6] sm:text-5xl">
+            <h1 className="mt-4 text-[26px] font-bold leading-[1.26] tracking-tight text-[#faf3e6] sm:mt-5 sm:text-5xl">
               把今年没说出口的温柔，
               <span className="block bg-gradient-to-r from-[#f7d683] via-[#f2c46d] to-[#e8823a] bg-clip-text text-transparent">
                 挂上树、装进雪球、印成纸
               </span>
             </h1>
 
-            <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#faf3e6]/80 sm:text-base">
+            <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#faf3e6]/80 sm:mt-4 sm:text-base">
               告别广告满天飞的老网页。领一棵专属圣诞树或壁炉袜子墙发给朋友，用烤红薯、冰美式、防脱发御守和摸鱼鱼装满整个十二月——所有悄悄话锁定到平安夜零点一起拆封！
             </p>
 
-            <div className="mt-7 flex flex-wrap items-center gap-3">
+            <div className="mt-6 flex flex-col gap-2.5 sm:mt-7 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
               <Link
                 to="/tree"
-                className="wax-btn inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold sm:text-base"
+                className="wax-btn inline-flex w-full items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold sm:w-auto sm:text-base"
               >
                 <TreePine className="h-4 w-4" />
                 <span>5 秒领一棵我的圣诞树</span>
@@ -66,7 +66,7 @@ export function HomePage() {
 
               <Link
                 to="/tree/demo2026"
-                className="inline-flex items-center gap-2 rounded-full border border-[#e2b055]/45 bg-[#e2b055]/10 px-5 py-3.5 text-sm font-medium text-[#f7d683] transition hover:bg-[#e2b055]/20"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#e2b055]/45 bg-[#e2b055]/10 px-5 py-3 text-sm font-medium text-[#f7d683] transition hover:bg-[#e2b055]/20 sm:w-auto sm:py-3.5"
               >
                 <Gift className="h-4 w-4" />
                 <span>先逛逛示范树</span>
@@ -90,9 +90,9 @@ export function HomePage() {
                 className="h-full w-full object-cover"
               />
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0b1c16]/70 via-transparent to-transparent" />
-              <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between rounded-xl border border-white/15 bg-[#0b1c16]/75 px-3.5 py-2 backdrop-blur-md">
-                <span className="text-xs text-[#f7d683]">✦ 复古绘本暖光手作工坊</span>
-                <span className="font-mono-retro text-[11px] text-[#faf3e6]/75">NO ADS · PURE HOLIDAY</span>
+              <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2 rounded-xl border border-white/15 bg-[#0b1c16]/75 px-3 py-2 backdrop-blur-md sm:px-3.5">
+                <span className="truncate text-xs text-[#f7d683]">✦ 复古绘本暖光手作工坊</span>
+                <span className="font-mono-retro hidden shrink-0 text-[11px] text-[#faf3e6]/75 sm:inline">NO ADS · PURE HOLIDAY</span>
               </div>
             </div>
           </div>
@@ -119,20 +119,20 @@ export function HomePage() {
           </Link>
         </div>
 
-        <div className="mt-5 grid grid-cols-3 gap-3 sm:grid-cols-5 lg:grid-cols-9">
+        <div className="mt-5 grid grid-cols-3 gap-2 sm:grid-cols-5 sm:gap-3 lg:grid-cols-9">
           {featuredOrnaments.map((orn, idx) => (
             <Link
               key={orn.id}
               to="/tree"
-              className="group flex flex-col items-center rounded-2xl border border-white/10 bg-[#0d211a]/80 p-2.5 text-center transition-all hover:-translate-y-1 hover:border-[#e2b055]/50 hover:bg-[#17362b]"
+              className="group flex flex-col items-center rounded-2xl border border-white/10 bg-[#0d211a]/80 p-2 text-center transition-all hover:-translate-y-1 hover:border-[#e2b055]/50 hover:bg-[#17362b] sm:p-2.5"
             >
               <img
                 src={orn.image}
                 alt={orn.name}
-                className="h-16 w-16 object-contain drop-shadow-[0_6px_12px_rgba(0,0,0,0.45)] transition-transform duration-300 group-hover:scale-110"
+                className="h-14 w-14 object-contain drop-shadow-[0_6px_12px_rgba(0,0,0,0.45)] transition-transform duration-300 group-hover:scale-110 sm:h-16 sm:w-16"
                 style={{ animationDelay: `${idx * 0.25}s` }}
               />
-              <span className="mt-1.5 text-xs font-semibold text-[#faf3e6]">{orn.name}</span>
+              <span className="mt-1 text-[11px] font-semibold text-[#faf3e6] sm:mt-1.5 sm:text-xs">{orn.name}</span>
               <span className="text-[10px] text-[#e2b055]/85">{orn.tag}</span>
             </Link>
           ))}
@@ -238,7 +238,7 @@ export function HomePage() {
           冬日手作，纯净无广告 · 愿你在这个十二月收获满树热腾腾的悄悄话 🎄
         </p>
         <p className="mt-2 text-[10px] text-[#faf3e6]/35">
-          Audio Credits: Fireplace &amp; Antique Music Box (CC0: silencyo, NoOneIsReal, thulitt) · Holiday Piano &amp; Carols (CC BY 4.0: Kevin MacLeod, pjcohen)
+          Audio Credits: Fireplace, Antique Music Box &amp; Tiny Bells (CC0: silencyo, NoOneIsReal, thulitt, Reitanna; Mixkit) · Holiday Piano &amp; Carols (CC BY 4.0: Kevin MacLeod)
         </p>
       </footer>
     </main>

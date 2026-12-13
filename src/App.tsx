@@ -10,7 +10,7 @@ import { RisoStudioPage } from './pages/RisoStudioPage';
 export default function App() {
   return (
     <BrowserRouter>
-      <div className="relative min-h-screen bg-[#0d211a] text-[#faf3e6]">
+      <div className="relative min-h-screen bg-[#0d211a] pb-16 text-[#faf3e6] md:pb-0">
         <SnowfallOverlay intensity="calm" goldDust />
         <TopNav />
         <Routes>

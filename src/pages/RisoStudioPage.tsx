@@ -172,30 +172,32 @@ export function RisoStudioPage() {
           <div className="space-y-4 lg:col-span-7">
             {/* Preview Mode Switcher */}
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="inline-flex rounded-full border border-white/15 bg-black/35 p-1">
+              <div className="grid w-full grid-cols-2 rounded-full border border-white/15 bg-black/35 p-1 sm:inline-flex sm:w-auto">
                 <button
                   type="button"
                   onClick={() => setPreviewTab('fold3d')}
-                  className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition ${
+                  className={`inline-flex items-center justify-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition sm:px-3.5 ${
                     previewTab === 'fold3d'
                       ? 'bg-[#e2b055] text-[#1f140c] font-bold'
                       : 'text-[#faf3e6]/75 hover:text-white'
                   }`}
                 >
-                  <BookOpen className="h-3.5 w-3.5" />
-                  <span>实体立体折卡预览</span>
+                  <BookOpen className="h-3.5 w-3.5 shrink-0" />
+                  <span className="sm:hidden">立体折卡</span>
+                  <span className="hidden sm:inline">实体立体折卡预览</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => setPreviewTab('sheet')}
-                  className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition ${
+                  className={`inline-flex items-center justify-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition sm:px-3.5 ${
                     previewTab === 'sheet'
                       ? 'bg-[#e2b055] text-[#1f140c] font-bold'
                       : 'text-[#faf3e6]/75 hover:text-white'
                   }`}
                 >
-                  <Layers className="h-3.5 w-3.5" />
-                  <span>A4 打印原稿全览（含折痕）</span>
+                  <Layers className="h-3.5 w-3.5 shrink-0" />
+                  <span className="sm:hidden">A4 打印稿</span>
+                  <span className="hidden sm:inline">A4 打印原稿全览（含折痕）</span>
                 </button>
               </div>
 
@@ -205,7 +207,7 @@ export function RisoStudioPage() {
             </div>
 
             {/* Canvas / Interactive 3D Folding Card Stage */}
-            <div className="relative flex min-h-[460px] flex-col items-center justify-center overflow-hidden rounded-[28px] border border-[#e2b055]/25 bg-[radial-gradient(circle_at_center,#2d211b_0%,#15100d_80%)] p-6 shadow-2xl sm:min-h-[540px]">
+            <div className="relative flex min-h-[380px] flex-col items-center justify-center overflow-hidden rounded-[28px] border border-[#e2b055]/25 bg-[radial-gradient(circle_at_center,#2d211b_0%,#15100d_80%)] p-4 shadow-2xl sm:min-h-[540px] sm:p-6">
               {previewTab === 'fold3d' ? (
                 <div className="flex flex-col items-center">
                   {/* Interactive CSS 3D Foldable Greeting Card */}
@@ -216,10 +218,13 @@ export function RisoStudioPage() {
                     title="点击翻开 / 合上贺卡"
                   >
                     <div
-                      className="relative h-[340px] w-[240px] transition-transform duration-700 sm:h-[390px] sm:w-[272px]"
+                      className={`relative h-[280px] w-[198px] transition-transform duration-700 sm:h-[390px] sm:w-[272px] ${
+                        cardOpened
+                          ? 'translate-x-[36%] scale-[0.72] sm:translate-x-[43%] sm:scale-[0.86]'
+                          : 'translate-x-0 scale-100'
+                      }`}
                       style={{
                         transformStyle: 'preserve-3d',
-                        transform: cardOpened ? 'translateX(50%) scale(0.86)' : 'translateX(0) scale(1)',
                       }}
                     >
                       {/* Inside Right Page (Handwriting Stationery) */}
@@ -420,7 +425,7 @@ export function RisoStudioPage() {
             {/* 3. Riso Ink Swatches */}
             <div>
               <label className="text-xs font-semibold text-[#f7d683]">2. Riso 专色油墨组合</label>
-              <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
+              <div className="mt-2 grid grid-cols-2 gap-2">
                 {RISO_PALETTES.map((p) => (
                   <button
                     key={p.id}
@@ -513,7 +518,7 @@ export function RisoStudioPage() {
                   value={settings.headline}
                   onChange={(e) => setSettings((s) => ({ ...s, headline: e.target.value }))}
                   placeholder="封面主标题"
-                  className="rounded-xl border border-white/15 bg-black/35 px-3 py-2 text-xs text-[#faf3e6] focus:border-[#f7d683] focus:outline-none"
+                  className="rounded-xl border border-white/15 bg-black/35 px-3 py-2 text-base text-[#faf3e6] focus:border-[#f7d683] focus:outline-none sm:text-xs"
                 />
                 <input
                   type="text"
@@ -521,7 +526,7 @@ export function RisoStudioPage() {
                   value={settings.yearTag}
                   onChange={(e) => setSettings((s) => ({ ...s, yearTag: e.target.value }))}
                   placeholder="年份日期"
-                  className="rounded-xl border border-white/15 bg-black/35 px-3 py-2 text-xs text-[#faf3e6] focus:border-[#f7d683] focus:outline-none"
+                  className="rounded-xl border border-white/15 bg-black/35 px-3 py-2 text-base text-[#faf3e6] focus:border-[#f7d683] focus:outline-none sm:text-xs"
                 />
               </div>
               <input
@@ -530,7 +535,7 @@ export function RisoStudioPage() {
                 value={settings.caption}
                 onChange={(e) => setSettings((s) => ({ ...s, caption: e.target.value }))}
                 placeholder="封面底部的温暖短句"
-                className="w-full rounded-xl border border-white/15 bg-black/35 px-3 py-2 text-xs text-[#faf3e6] focus:border-[#f7d683] focus:outline-none"
+                className="w-full rounded-xl border border-white/15 bg-black/35 px-3 py-2 text-base text-[#faf3e6] focus:border-[#f7d683] focus:outline-none sm:text-xs"
               />
               <input
                 type="text"
@@ -538,7 +543,7 @@ export function RisoStudioPage() {
                 value={settings.signature}
                 onChange={(e) => setSettings((s) => ({ ...s, signature: e.target.value }))}
                 placeholder="落款署名（印在内页与封底）"
-                className="w-full rounded-xl border border-white/15 bg-black/35 px-3 py-2 text-xs text-[#faf3e6] focus:border-[#f7d683] focus:outline-none"
+                className="w-full rounded-xl border border-white/15 bg-black/35 px-3 py-2 text-base text-[#faf3e6] focus:border-[#f7d683] focus:outline-none sm:text-xs"
               />
 
               <div className="grid grid-cols-1 gap-1.5 pt-1">

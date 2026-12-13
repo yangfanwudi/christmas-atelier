@@ -4,6 +4,20 @@
 
 ---
 
+## v1.15 - 修复摇动雪景球音效错误并完成全站移动端适配
+
+### 修改的文件
+
+- **public/audio/sfx-jingle.mp3**（新增）& **public/audio/sfx-unwrap.mp3**（新增）& **public/audio/sfx-chime.mp3**（删除）：替换原 `2.22s` 慢起音上行风铃扫弦为 `0.88s` 轻脆雪球晃动铃音与 `1.45s` 解锁亮音。
+- **src/lib/audioEngine.ts**：新增 Web Audio 实时物理雪景球声效（玻璃轻叩 `playGlassGrab`、液体涡流 `updateGlobeSwirl`、木底座落桌 `playBaseSettle`）及 `550ms` 单声部节流晃铃/解锁音播放。
+- **src/components/SnowGlobeCanvas.tsx**：接入拖拽/点击物理音效回调与 `650ms` 晃动铃音节流；补充竖屏宽容相机距离与 `345px` 移动端舞台高度。
+- **index.html** & **src/App.tsx** & **src/components/TopNav.tsx**：新增 `viewport-fit=cover` 与移动端四栏固定底部导航，避免顶部导航窄屏拥挤。
+- **src/pages/HomePage.tsx** & **README.md**：同步移动端首屏排版尺寸与新版开源音频署名。
+- **src/pages/TreeLandingPage.tsx** & **src/pages/TreeRoomPage.tsx**：优化 3 列主题卡片、树上挂件/壁炉挂袜触控尺寸、底部弹窗安全高度与 `text-base` 输入防放大，修复手机端挂件重叠与表单裁切问题。
+- **src/pages/SnowGlobePage.tsx** & **src/pages/RisoStudioPage.tsx**：重排移动端两行控制按钮、紧凑化揭示弹窗，并缩放 Riso 3D 折叠贺卡（含双页展开状态）确保 `375px` 宽屏无横向溢出。
+
+---
+
 ## v1.14 - 小红书竖屏宣传视频制作与发布配套
 
 ### 修改的文件

@@ -119,8 +119,9 @@ export function SnowGlobePage() {
   const handleWakeGift = async () => {
     setVeilOpen(false);
     await enableShakeSensor();
+    audioEngine.playUnwrapChime();
     audioEngine.setMusicBox(true, config.melody);
-    globeRef.current?.shake(1.5);
+    globeRef.current?.shake(1.5, true);
   };
 
   const toggleAccessory = (acc: GlobeAccessory) => {
@@ -195,14 +196,14 @@ export function SnowGlobePage() {
               <SnowGlobeCanvas ref={globeRef} config={config} />
 
               {/* Bottom Tactile Control Pill Bar */}
-              <div className="flex flex-wrap items-center justify-center gap-2 border-t border-white/10 bg-black/35 px-4 py-3.5">
+              <div className="grid grid-cols-3 gap-2 border-t border-white/10 bg-black/35 px-3 py-3 sm:flex sm:flex-wrap sm:items-center sm:justify-center sm:px-4 sm:py-3.5">
                 <button
                   type="button"
                   onClick={() => {
                     void enableShakeSensor();
                     globeRef.current?.shake(1.35);
                   }}
-                  className="wax-btn inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-xs font-semibold sm:text-sm"
+                  className="wax-btn col-span-3 inline-flex items-center justify-center gap-1.5 rounded-full px-5 py-2.5 text-sm font-semibold sm:w-auto"
                 >
                   <Vibrate className="h-4 w-4" />
                   <span>猛晃起雪</span>
@@ -211,61 +212,61 @@ export function SnowGlobePage() {
                 <button
                   type="button"
                   onClick={() => audioEngine.toggleBgm()}
-                  className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2.5 text-xs font-medium transition ${
+                  className={`inline-flex items-center justify-center gap-1 rounded-full border px-2 py-2 text-[11px] font-medium transition sm:gap-1.5 sm:px-3.5 sm:py-2.5 sm:text-xs ${
                     audio.bgmOn
                       ? 'border-[#7de2a7] bg-[#1e5c40]/45 text-[#aef5c9]'
                       : 'border-white/15 bg-white/5 text-[#faf3e6]/80 hover:text-white'
                   }`}
                 >
-                  <Disc3 className={`h-3.5 w-3.5 ${audio.bgmOn ? 'animate-spin' : ''}`} style={{ animationDuration: '4s' }} />
-                  <span>{audio.bgmOn ? '钢琴轻音乐中' : '背景轻音乐'}</span>
+                  <Disc3 className={`h-3.5 w-3.5 shrink-0 ${audio.bgmOn ? 'animate-spin' : ''}`} style={{ animationDuration: '4s' }} />
+                  <span className="truncate">{audio.bgmOn ? '轻音乐中' : '轻音乐'}</span>
                 </button>
 
                 <button
                   type="button"
                   onClick={() => audioEngine.toggleMusicBox(config.melody)}
-                  className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2.5 text-xs font-medium transition ${
+                  className={`inline-flex items-center justify-center gap-1 rounded-full border px-2 py-2 text-[11px] font-medium transition sm:gap-1.5 sm:px-3.5 sm:py-2.5 sm:text-xs ${
                     audio.musicOn
                       ? 'border-[#f7d683] bg-[#e2b055]/25 text-[#f7d683]'
                       : 'border-white/15 bg-white/5 text-[#faf3e6]/80 hover:text-white'
                   }`}
                 >
-                  <Music className="h-3.5 w-3.5" />
-                  <span>{audio.musicOn ? '八音盒循环中' : '开启八音盒'}</span>
+                  <Music className="h-3.5 w-3.5 shrink-0" />
+                  <span className="truncate">{audio.musicOn ? '八音盒中' : '八音盒'}</span>
                 </button>
 
                 <button
                   type="button"
                   onClick={() => audioEngine.toggleFireplace()}
-                  className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2.5 text-xs font-medium transition ${
+                  className={`inline-flex items-center justify-center gap-1 rounded-full border px-2 py-2 text-[11px] font-medium transition sm:gap-1.5 sm:px-3.5 sm:py-2.5 sm:text-xs ${
                     audio.fireplaceOn
                       ? 'border-[#e8823a] bg-[#e8823a]/25 text-[#ffb980]'
                       : 'border-white/15 bg-white/5 text-[#faf3e6]/80 hover:text-white'
                   }`}
                 >
-                  <Flame className="h-3.5 w-3.5" />
-                  <span>{audio.fireplaceOn ? '壁炉木柴燃烧中' : '真实壁炉声'}</span>
+                  <Flame className="h-3.5 w-3.5 shrink-0" />
+                  <span className="truncate">{audio.fireplaceOn ? '壁炉燃烧' : '壁炉声'}</span>
                 </button>
               </div>
 
               {/* Recipient Unwrap Veil */}
               {veilOpen && (
-                <div className="absolute inset-0 z-30 flex items-center justify-center bg-black/65 p-6 backdrop-blur-md">
-                  <div className="paper-card max-w-sm rounded-3xl p-7 text-center">
-                    <Gift className="mx-auto h-11 w-11 text-[#c63b32]" />
-                    <p className="font-mono-retro mt-2 text-[11px] tracking-widest text-[#972620]">
+                <div className="absolute inset-0 z-30 flex items-center justify-center bg-black/65 p-3 backdrop-blur-md sm:p-6">
+                  <div className="paper-card w-full max-w-sm rounded-3xl p-5 text-center sm:p-7">
+                    <Gift className="mx-auto h-9 w-9 text-[#c63b32] sm:h-11 sm:w-11" />
+                    <p className="font-mono-retro mt-1.5 text-[10px] tracking-widest text-[#972620] sm:mt-2 sm:text-[11px]">
                       SNOW GLOBE GIFT · 2026
                     </p>
-                    <h2 className="mt-2 text-xl font-bold text-[#2a1d17]">
+                    <h2 className="mt-1.5 text-lg font-bold text-[#2a1d17] sm:mt-2 sm:text-xl">
                       {config.sender ? `${config.sender} 送你一颗雪景球` : '收到一颗专属圣诞雪景球'}
                     </h2>
-                    <p className="mt-2 text-xs text-[#5c4638]">
+                    <p className="mt-1.5 text-xs text-[#5c4638] sm:mt-2">
                       底座上刻着：「{config.engraving}」
                     </p>
                     <button
                       type="button"
                       onClick={() => void handleWakeGift()}
-                      className="wax-btn mt-5 inline-flex w-full items-center justify-center gap-2 rounded-2xl py-3.5 text-sm font-semibold"
+                      className="wax-btn mt-4 inline-flex w-full items-center justify-center gap-2 rounded-2xl py-3 text-sm font-semibold sm:mt-5 sm:py-3.5"
                     >
                       <Sparkles className="h-4 w-4" />
                       <span>轻摇拆封 · 唤醒漫天初雪</span>
@@ -391,7 +392,7 @@ export function SnowGlobePage() {
                   value={config.engraving}
                   onChange={(e) => setConfig((p) => ({ ...p, engraving: e.target.value }))}
                   placeholder="刻一句想送给 TA 的短语…"
-                  className="mt-1.5 w-full rounded-xl border border-[#e2b055]/30 bg-black/40 px-3.5 py-2.5 text-sm text-[#faf3e6] focus:border-[#f7d683] focus:outline-none"
+                  className="mt-1.5 w-full rounded-xl border border-[#e2b055]/30 bg-black/40 px-3.5 py-2.5 text-base text-[#faf3e6] focus:border-[#f7d683] focus:outline-none sm:text-sm"
                 />
               </div>
 
@@ -408,7 +409,7 @@ export function SnowGlobePage() {
                     value={config.sender}
                     onChange={(e) => setConfig((p) => ({ ...p, sender: e.target.value }))}
                     placeholder="对方拆礼时显示"
-                    className="mt-1.5 w-full rounded-xl border border-[#e2b055]/25 bg-black/40 px-3 py-2 text-xs text-[#faf3e6] focus:border-[#f7d683] focus:outline-none"
+                    className="mt-1.5 w-full rounded-xl border border-[#e2b055]/25 bg-black/40 px-3 py-2 text-base text-[#faf3e6] focus:border-[#f7d683] focus:outline-none sm:text-xs"
                   />
                 </div>
                 <div>
@@ -423,7 +424,7 @@ export function SnowGlobePage() {
                       setConfig((p) => ({ ...p, melody: m }));
                       audioEngine.playSnippet(m);
                     }}
-                    className="mt-1.5 w-full rounded-xl border border-[#e2b055]/25 bg-[#0f1d28] px-3 py-2 text-xs text-[#faf3e6] focus:border-[#f7d683] focus:outline-none"
+                    className="mt-1.5 w-full rounded-xl border border-[#e2b055]/25 bg-[#0f1d28] px-3 py-2 text-base text-[#faf3e6] focus:border-[#f7d683] focus:outline-none sm:text-xs"
                   >
                     {MELODY_OPTIONS.map((m) => (
                       <option key={m.id} value={m.id}>

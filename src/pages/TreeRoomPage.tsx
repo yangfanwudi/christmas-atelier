@@ -465,8 +465,8 @@ export function TreeRoomPage() {
                         alt={def.name}
                         className={`object-contain drop-shadow-[0_8px_14px_rgba(0,0,0,0.65)] transition-transform duration-200 group-hover:scale-120 ${
                           themeMeta.isFireplace
-                            ? 'h-12 w-12 sm:h-[52px] sm:w-[52px]'
-                            : 'h-12 w-12 sm:h-[58px] sm:w-[58px]'
+                            ? 'h-10 w-10 sm:h-[52px] sm:w-[52px]'
+                            : 'h-10 w-10 sm:h-[58px] sm:w-[58px]'
                         }`}
                       />
                       <span
@@ -481,7 +481,7 @@ export function TreeRoomPage() {
                     </div>
                     <span
                       className={`mt-0.5 truncate rounded-full bg-black/75 px-1.5 py-0.5 text-[9px] font-medium text-[#faf3e6] backdrop-blur-sm transition group-hover:bg-[#c63b32] sm:text-[10px] ${
-                        themeMeta.isFireplace ? 'max-w-[54px]' : 'max-w-[66px]'
+                        themeMeta.isFireplace ? 'max-w-[46px] sm:max-w-[54px]' : 'max-w-[52px] sm:max-w-[66px]'
                       }`}
                     >
                       {orn.senderName}
@@ -709,7 +709,7 @@ export function TreeRoomPage() {
         <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/75 p-0 backdrop-blur-sm sm:items-center sm:p-4">
           <form
             onSubmit={handleHangSubmit}
-            className="glass-panel max-h-[92vh] w-full max-w-xl overflow-y-auto rounded-t-3xl p-5 sm:rounded-3xl sm:p-6"
+            className="glass-panel max-h-[88dvh] w-full max-w-xl overflow-y-auto rounded-t-3xl p-4 pb-8 sm:max-h-[92vh] sm:rounded-3xl sm:p-6"
           >
             <div className="flex items-center justify-between">
               <h3 className="text-lg font-bold text-[#faf3e6]">
@@ -790,7 +790,7 @@ export function TreeRoomPage() {
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder="写下今年没来得及说出口的感谢、吐槽、祝福或小秘密…（平安夜前严格保密！）"
-                className="mt-1.5 w-full rounded-2xl border border-[#e2b055]/30 bg-[#0a1813]/90 p-3.5 text-sm leading-relaxed text-[#faf3e6] placeholder:text-[#faf3e6]/35 focus:border-[#f7d683] focus:outline-none"
+                className="mt-1.5 w-full rounded-2xl border border-[#e2b055]/30 bg-[#0a1813]/90 p-3.5 text-base leading-relaxed text-[#faf3e6] placeholder:text-[#faf3e6]/35 focus:border-[#f7d683] focus:outline-none sm:text-sm"
               />
             </div>
 
@@ -815,7 +815,7 @@ export function TreeRoomPage() {
                 value={senderName}
                 onChange={(e) => setSenderName(e.target.value)}
                 placeholder={isAnonymous ? '已开启神秘匿名模式' : '写下你的署名 / 外号'}
-                className="rounded-xl border border-[#e2b055]/25 bg-[#0a1813]/90 px-3.5 py-2.5 text-xs text-[#faf3e6] placeholder:text-[#faf3e6]/35 disabled:opacity-45 focus:border-[#f7d683] focus:outline-none"
+                className="rounded-xl border border-[#e2b055]/25 bg-[#0a1813]/90 px-3.5 py-2.5 text-base text-[#faf3e6] placeholder:text-[#faf3e6]/35 disabled:opacity-45 focus:border-[#f7d683] focus:outline-none sm:text-xs"
               />
             </div>
 
@@ -831,7 +831,7 @@ export function TreeRoomPage() {
                 value={hint}
                 onChange={(e) => setHint(e.target.value)}
                 placeholder="选填，比如：和你吃过火锅的人"
-                className="mt-1.5 w-full rounded-xl border border-[#e2b055]/25 bg-[#0a1813]/90 px-3.5 py-2.5 text-xs text-[#faf3e6] placeholder:text-[#faf3e6]/35 focus:border-[#f7d683] focus:outline-none"
+                className="mt-1.5 w-full rounded-xl border border-[#e2b055]/25 bg-[#0a1813]/90 px-3.5 py-2.5 text-base text-[#faf3e6] placeholder:text-[#faf3e6]/35 focus:border-[#f7d683] focus:outline-none sm:text-xs"
               />
               <div className="mt-2 flex flex-wrap gap-1.5">
                 {HINT_PRESETS.slice(0, 5).map((preset) => (

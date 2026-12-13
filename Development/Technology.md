@@ -4,6 +4,24 @@
 
 ---
 
+## v1.15 - 雪景球物理声效修复与移动端全站响应式适配
+
+- **雪景球交互音效重构（`public/audio/` + `src/lib/audioEngine.ts` + `src/components/SnowGlobeCanvas.tsx`）**：
+  - 移除前序 `0.8s` 慢起音且拖拽时多路叠音的 `sfx-chime.mp3`（2.22s 上行金属风铃扫弦），替换为经母带裁剪与瞬态对齐的 `sfx-jingle.mp3`（`11 KB`，`0.88s` 轻脆雪球铃音，Reitanna CC0 1.0）与 `sfx-unwrap.mp3`（`18 KB`，`1.45s` 解锁亮音，Mixkit）。
+  - `src/lib/audioEngine.ts` 接入参考 `StarKnightt/nyc-snow-globe` 设计的实时 Web Audio 物理声场引擎：
+    - `playGlassGrab()`：按下球体或点击“猛晃起雪”时触发 1180/2740/4410 Hz 三谐波玻璃轻叩声；
+    - `updateGlobeSwirl(shakeSpeed, swirlEnergy)`：持续驱动带通滤波液流漩涡与气泡脉冲，静止时增益归零；
+    - `playBaseSettle()`：松手落桌瞬间发出低频胡桃木底座沉降声；
+    - `playShakeChime()`：单声部复用 + `550ms` 节流防叠音，拖拽速度阈值 `speed > 38` 且最小间隔 `650ms` 触发；
+    - `playUnwrapChime()`：触发 `sfx-unwrap.mp3` 清亮解锁音。
+- **移动端响应式布局（`< 768px` / `375×812` / 微信与 iOS Safari 视口）**：
+  - `index.html` 与 `src/App.tsx`：添加 `viewport-fit=cover` 并在根容器增加 `pb-16 md:pb-0` 为底部固定导航预留安全边距。
+  - `src/components/TopNav.tsx`：移动端顶栏精简为品牌标识与三枚音频开关，新增 `md:hidden fixed inset-x-0 bottom-0 z-40 grid grid-cols-4 pb-[env(safe-area-inset-bottom)]` 四栏毛玻璃底部标签栏。
+  - `src/components/SnowGlobeCanvas.tsx` 与 `src/pages/SnowGlobePage.tsx`：竖屏动态计算相机景深（`aspect < 0.92 ? 8.75 / Math.max(0.76, aspect) : 8.75`）、移动端舞台高度 `h-[345px] sm:h-[510px]`、底部两行三列操作栅格，以及收紧 `veilOpen` 揭示弹窗内边距适配窄屏。
+  - `src/pages/HomePage.tsx`、`TreeLandingPage.tsx`、`TreeRoomPage.tsx`、`RisoStudioPage.tsx`：统一表单输入 `text-base` 抑制 iOS 自动放大；收紧移动端挂件尺寸与发件人胶囊宽度；Riso 工作台在 `375px` 屏幕下按 `h-[280px] w-[198px]` 与展开 `scale-[0.65]` 居中完整呈现对折展开卡。
+
+---
+
 ## v1.12 - 真实实录音频系统（壁炉/轻音乐/不间断八音盒）与 CI 工作流
 
 - **音频资产（`public/audio/`，均经 `ffmpeg` 响度均衡与无缝交叉淡变母带处理）**：

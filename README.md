@@ -77,4 +77,4 @@ npm run cf:migrate:remote
 - **真实壁炉木柴声**：`silencyo`、`NoOneIsReal`（CC0 1.0 Public Domain）
 - **古董手摇八音盒**：`thulitt`（CC0 1.0 Public Domain）
 - **暖冬钢琴轻音乐与圣诞乐曲**（*Silent Night*, *Adeste Fideles Waltz*, *Jingle Bells*, *Nouvelle Noël*）：Kevin MacLeod (`incompetech.com`, CC BY 4.0)
-- **金属风铃扫弦音效**：`pjcohen`（CC BY 4.0）
+- **雪景球轻脆铃音与解锁亮音**：`Reitanna`（CC0 1.0 Public Domain）、Mixkit Free Sound Effects，并叠加浏览器 Web Audio 实时玻璃轻叩与液体旋涡声场

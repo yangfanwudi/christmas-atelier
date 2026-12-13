@@ -17,7 +17,7 @@ import {
 } from '../lib/globeDioramas';
 
 export interface SnowGlobeHandle {
-  shake: (power?: number) => void;
+  shake: (power?: number, silentSfx?: boolean) => void;
 }
 
 interface SnowGlobeCanvasProps {
@@ -227,10 +227,13 @@ export const SnowGlobeCanvas = forwardRef<SnowGlobeHandle, SnowGlobeCanvasProps>
       targetRotX: number;
     } | null>(null);
 
-    const triggerShake = (power = 1.15) => {
+    const triggerShake = (power = 1.15, silentSfx = false) => {
       shakeEnergyRef.current = Math.min(2.3, Math.max(shakeEnergyRef.current, 0.65) + power);
       vortexRef.current = (Math.random() > 0.5 ? 1 : -1) * (1.25 + Math.random() * 0.85);
-      audioEngine.playShakeChime();
+      if (!silentSfx) {
+        audioEngine.playGlassGrab();
+        audioEngine.playShakeChime();
+      }
       onShake?.();
     };
 
@@ -244,8 +247,9 @@ export const SnowGlobeCanvas = forwardRef<SnowGlobeHandle, SnowGlobeCanvasProps>
       const height = container.clientHeight || 500;
 
       const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(34, width / height, 0.1, 40);
-      camera.position.set(0, 1.32, 8.75);
+      const aspect = width / height;
+      const camera = new THREE.PerspectiveCamera(34, aspect, 0.1, 40);
+      camera.position.set(0, 1.32, aspect < 0.92 ? 8.75 / Math.max(0.76, aspect) : 8.75);
       camera.lookAt(0, 0.22, 0);
 
       const renderer = new THREE.WebGLRenderer({
@@ -436,12 +440,15 @@ export const SnowGlobeCanvas = forwardRef<SnowGlobeHandle, SnowGlobeCanvasProps>
       let dragging = false;
       let lastX = 0;
       let lastY = 0;
+      let pointerSpeed = 0;
       let lastShakeAt = 0;
 
       const onPointerDown = (e: PointerEvent) => {
         dragging = true;
         lastX = e.clientX;
         lastY = e.clientY;
+        pointerSpeed = 0;
+        audioEngine.playGlassGrab();
         renderer.domElement.setPointerCapture(e.pointerId);
       };
 
@@ -459,11 +466,12 @@ export const SnowGlobeCanvas = forwardRef<SnowGlobeHandle, SnowGlobeCanvasProps>
         );
 
         const speed = Math.hypot(dx, dy);
+        pointerSpeed = Math.max(pointerSpeed, Math.min(2.0, speed * 0.05));
         if (speed > 13) {
           shakeEnergyRef.current = Math.min(2.35, shakeEnergyRef.current + speed * 0.02);
           vortexRef.current = Math.sign(dx || 1) * Math.min(2.2, speed * 0.045);
           const now = performance.now();
-          if (speed > 32 && now - lastShakeAt > 420) {
+          if (speed > 38 && now - lastShakeAt > 650) {
             lastShakeAt = now;
             audioEngine.playShakeChime();
             onShake?.();
@@ -472,7 +480,9 @@ export const SnowGlobeCanvas = forwardRef<SnowGlobeHandle, SnowGlobeCanvasProps>
       };
 
       const onPointerUp = (e: PointerEvent) => {
+        if (dragging) audioEngine.playBaseSettle(Math.min(1, 0.4 + pointerSpeed * 0.4));
         dragging = false;
+        pointerSpeed = 0;
         try {
           renderer.domElement.releasePointerCapture(e.pointerId);
         } catch {
@@ -487,9 +497,11 @@ export const SnowGlobeCanvas = forwardRef<SnowGlobeHandle, SnowGlobeCanvasProps>
 
       const ro = new ResizeObserver(() => {
         if (!container) return;
-        const w = container.clientWidth || 440;
-        const h = container.clientHeight || 480;
-        camera.aspect = w / h;
+        const w = container.clientWidth || 340;
+        const h = container.clientHeight || 360;
+        const nextAspect = w / h;
+        camera.aspect = nextAspect;
+        camera.position.z = nextAspect < 0.92 ? 8.75 / Math.max(0.76, nextAspect) : 8.75;
         camera.updateProjectionMatrix();
         renderer.setSize(w, h);
       });
@@ -522,8 +534,10 @@ export const SnowGlobeCanvas = forwardRef<SnowGlobeHandle, SnowGlobeCanvasProps>
 
         shakeEnergyRef.current *= 0.988;
         vortexRef.current *= 0.984;
+        pointerSpeed *= 0.88;
         const energy = shakeEnergyRef.current;
         const swirl = vortexRef.current;
+        audioEngine.updateGlobeSwirl(pointerSpeed, energy);
 
         const posArr = snowGeo.attributes.position.array as Float32Array;
         const alphaArr = snowGeo.attributes.aAlpha.array as Float32Array;
@@ -609,6 +623,7 @@ export const SnowGlobeCanvas = forwardRef<SnowGlobeHandle, SnowGlobeCanvasProps>
       raf = requestAnimationFrame(animate);
 
       return () => {
+        audioEngine.updateGlobeSwirl(0, 0);
         cancelAnimationFrame(raf);
         ro.disconnect();
         renderer.domElement.removeEventListener('pointerdown', onPointerDown);
@@ -687,7 +702,7 @@ export const SnowGlobeCanvas = forwardRef<SnowGlobeHandle, SnowGlobeCanvasProps>
     return (
       <div
         ref={mountRef}
-        className="h-[400px] w-full cursor-grab touch-none active:cursor-grabbing sm:h-[510px]"
+        className="h-[345px] w-full cursor-grab touch-none active:cursor-grabbing sm:h-[510px]"
       />
     );
   }

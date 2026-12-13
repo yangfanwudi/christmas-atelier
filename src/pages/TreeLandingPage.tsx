@@ -50,11 +50,11 @@ export function TreeLandingPage() {
     <main className="relative z-20 mx-auto max-w-4xl px-4 pb-20 pt-6 sm:px-6 sm:pt-10">
       {/* Header */}
       <div className="text-center">
-        <div className="inline-flex items-center gap-1.5 rounded-full border border-[#e2b055]/40 bg-[#e2b055]/10 px-3.5 py-1 text-xs font-medium text-[#f7d683]">
-          <Sparkles className="h-3.5 w-3.5" />
-          <span>免注册 5 秒开树 · 服务端真时间锁 · 集满 3 个提前剧透</span>
+        <div className="inline-flex items-center gap-1.5 rounded-full border border-[#e2b055]/40 bg-[#e2b055]/10 px-3 py-1 text-[11px] font-medium text-[#f7d683] sm:px-3.5 sm:text-xs">
+          <Sparkles className="h-3.5 w-3.5 shrink-0" />
+          <span>免注册 5 秒开树 · 真时间锁 · 集满 3 个剧透</span>
         </div>
-        <h1 className="mt-4 text-3xl font-bold text-[#faf3e6] sm:text-4xl">
+        <h1 className="mt-3.5 text-2xl font-bold text-[#faf3e6] sm:mt-4 sm:text-4xl">
           领一棵你的匿名圣诞树 / 袜子墙
         </h1>
         <p className="mx-auto mt-2.5 max-w-xl text-sm text-[#faf3e6]/75">
@@ -92,7 +92,7 @@ export function TreeLandingPage() {
           <label className="block text-sm font-semibold text-[#f7d683]">
             1. 选一款你喜欢的圣诞载体皮肤（后续可随时切换）
           </label>
-          <div className="mt-3 grid grid-cols-3 gap-3 sm:gap-4">
+          <div className="mt-3 grid grid-cols-3 gap-2 sm:gap-4">
             {themeList.map((item) => {
               const selected = theme === item.id;
               return (
@@ -100,7 +100,7 @@ export function TreeLandingPage() {
                   key={item.id}
                   type="button"
                   onClick={() => setTheme(item.id)}
-                  className={`group relative overflow-hidden rounded-2xl border text-left transition-all ${
+                  className={`group relative flex flex-col overflow-hidden rounded-2xl border text-left transition-all ${
                     selected
                       ? 'border-[#f7d683] ring-2 ring-[#f7d683]/45'
                       : 'border-white/15 opacity-80 hover:opacity-100'
@@ -113,14 +113,14 @@ export function TreeLandingPage() {
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                   </div>
-                  <div className="bg-[#0b1b15]/95 p-2.5 sm:p-3">
-                    <div className="text-xs font-bold text-[#faf3e6] sm:text-sm">{item.name}</div>
+                  <div className="flex-1 bg-[#0b1b15]/95 p-2 sm:p-3">
+                    <div className="text-[11px] font-bold leading-snug text-[#faf3e6] sm:text-sm">{item.name}</div>
                     <div className="mt-0.5 hidden text-[11px] text-[#faf3e6]/60 sm:block">
                       {item.subtitle}
                     </div>
                   </div>
                   {selected && (
-                    <span className="absolute right-2 top-2 rounded-full bg-[#c63b32] px-2 py-0.5 text-[10px] font-bold text-[#faf3e6] shadow">
+                    <span className="absolute right-1.5 top-1.5 rounded-full bg-[#c63b32] px-1.5 py-0.5 text-[9px] font-bold text-[#faf3e6] shadow sm:right-2 sm:top-2 sm:px-2 sm:text-[10px]">
                       已选
                     </span>
                   )}
@@ -143,7 +143,7 @@ export function TreeLandingPage() {
               value={ownerName}
               onChange={(e) => setOwnerName(e.target.value)}
               placeholder="比如：阿星 / 小林 / 卷心菜"
-              className="mt-2 w-full rounded-xl border border-[#e2b055]/30 bg-[#0b1b15]/90 px-4 py-3 text-sm text-[#faf3e6] placeholder:text-[#faf3e6]/35 focus:border-[#f7d683] focus:outline-none"
+              className="mt-2 w-full rounded-xl border border-[#e2b055]/30 bg-[#0b1b15]/90 px-4 py-3 text-base text-[#faf3e6] placeholder:text-[#faf3e6]/35 focus:border-[#f7d683] focus:outline-none sm:text-sm"
             />
           </div>
 
@@ -164,7 +164,7 @@ export function TreeLandingPage() {
                     : `${ownerName.trim()}的圣诞秘密树`
                   : '不填将自动生成专属标题'
               }
-              className="mt-2 w-full rounded-xl border border-[#e2b055]/30 bg-[#0b1b15]/90 px-4 py-3 text-sm text-[#faf3e6] placeholder:text-[#faf3e6]/35 focus:border-[#f7d683] focus:outline-none"
+              className="mt-2 w-full rounded-xl border border-[#e2b055]/30 bg-[#0b1b15]/90 px-4 py-3 text-base text-[#faf3e6] placeholder:text-[#faf3e6]/35 focus:border-[#f7d683] focus:outline-none sm:text-sm"
             />
           </div>
         </div>
