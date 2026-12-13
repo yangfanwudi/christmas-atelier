@@ -2,6 +2,7 @@ node_modules/
 dist/
 .wrangler/
 .local-data/
+exports/
 *.local
 .DS_Store
 
