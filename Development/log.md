@@ -4,6 +4,21 @@
 
 ---
 
+## v1.13 - 修复 GitHub Actions 构建失败与跨盘联接锁文件问题
+
+### 修改的文件
+
+- **package-lock.json**：在真实物理路径 `D:\Projects\AI研究\圣诞节快乐计划` 下重新生成标准跨平台锁文件，彻底清除因跨盘 `--prefix` 写入的 `D:/Projects/...` 绝对路径键（解决错误 `E-20261213-02`）。
+- **.github/workflows/deploy.yml**：修正步骤级 `secrets` 条件写法（通过 `env:` 间接判断，解决错误 `E-20261213-01`），并将安装命令改为 `npm install --no-audit --no-fund` 兼容 Linux runner 可选原生依赖。
+- **Development/error.md**：按最高指令第 6 条完整记录错误 `E-20261213-01` 与 `E-20261213-02` 的现象、根因、解决方案与预防措施。
+
+### 验证要点
+
+- 核验新版 `package-lock.json` 中 `D:/Projects` 出现次数为 `0`，键名均为标准 `node_modules/...`。
+- 推送至 GitHub `main` 分支后实测最新 GitHub Actions 工作流运行状态为 `completed / success`（全绿通过）。
+
+---
+
 ## v1.12 - 真实壁炉与暖冬背景音乐升级、修复八音盒自停及 GitHub CI 部署工作流
 
 ### 修改的文件
