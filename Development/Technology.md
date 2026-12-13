@@ -4,6 +4,18 @@
 
 ---
 
+## v1.11 - 3D 电子雪景球电影级写实渲染升级
+
+- **新增模块**：
+  - `src/lib/globeTextures.ts`：纯内存 Canvas 程序化 PBR 纹理引擎（`PMREMGenerator` 室内暖光环境反射贴图、胡桃木纹理与凹凸贴图、原木壁板/石砖烟囱/雪晶微闪/橘猫虎斑/毛线针织纹理、暖光光晕精灵、桌面接触软阴影与焦散贴图、拉丝做旧黄铜铆钉铭牌）。
+  - `src/lib/globeDioramas.ts`：有机起伏雪地地形高度函数 `getSnowTerrainY(x, z)` 及 5 套高细节写实微缩场景（A 字坡屋顶原木雪屋+冰凌+花环木门+动态袅袅炊烟、60+ 错落雪枝层叠圣诞冷杉+呼吸彩灯、虎斑绒毛圣诞橘猫+呼吸动效、绿罩银行家台灯书房桌+热气可可、提灯红围巾雪人）与维多利亚复古暖光路灯/礼盒/热可可配饰。
+- **渲染管线升级（`src/components/SnowGlobeCanvas.tsx`）**：
+  - 玻璃球：移除旧几何高光贴片，改用 `MeshPhysicalMaterial` 环境反射层 + 自定义 GLSL Schlick 菲涅尔光学边缘、柔和弧形窗光高光与底部玻璃液面焦散光带。
+  - 雪花物理：自定义 GLSL `ShaderMaterial` 驱动 2,200 颗多粒径柔焦星闪雪花，依据 `getSnowTerrainY` 自然落雪并柔化融入雪面，彻底消除底座边缘白色圈环伪影。
+  - 底座与光影：采用 `LatheGeometry` 车床曲面胡桃木底座 + 双道抛光黄铜环，启用 `PCFSoftShadowMap` 软阴影与默认正面 ±12° 柔和轻摇视角（支持 360° 自由拖拽）。
+
+---
+
 ## v1.9 - Cloudflare Pages + D1 生产部署与域名配置
 
 - **Cloudflare 账号**：`898249759@qq.com`（Account ID：`df18fdb9a0cdb35d06f35a6492ec9149`）
