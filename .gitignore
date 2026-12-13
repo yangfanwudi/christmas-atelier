@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.wrangler/
+.local-data/
+*.local
+.DS_Store
+
+# Personal local notes (never commit to public GitHub)
+我的想法.txt
+我自己的各个网站的部署.txt

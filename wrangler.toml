@@ -1,0 +1,9 @@
+name = "christmas-atelier"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-12-12"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "christmas-atelier-db"
+database_id = "eb5e1ec8-b7e7-4d80-a5eb-5150cc2a8543"
+migrations_dir = "migrations"

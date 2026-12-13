@@ -1,0 +1,40 @@
+{
+  "name": "christmas-atelier-2026",
+  "version": "1.7.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/run-vite.mjs",
+    "build": "tsc -b && node scripts/run-vite.mjs build",
+    "preview": "node scripts/run-vite.mjs preview",
+    "typecheck": "tsc -b",
+    "cf:dev": "wrangler pages dev dist --d1=DB=christmas-atelier-db --local",
+    "cf:migrate:local": "wrangler d1 migrations apply christmas-atelier-db --local",
+    "cf:migrate:remote": "wrangler d1 migrations apply christmas-atelier-db --remote"
+  },
+  "dependencies": {
+    "canvas-confetti": "^1.9.3",
+    "jspdf": "^2.5.2",
+    "lucide-react": "^0.469.0",
+    "lz-string": "^1.5.0",
+    "qrcode": "^1.5.4",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-router-dom": "^7.1.5",
+    "three": "^0.172.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250214.0",
+    "@tailwindcss/vite": "^4.0.6",
+    "@types/canvas-confetti": "^1.9.0",
+    "@types/node": "^22.13.4",
+    "@types/qrcode": "^1.5.5",
+    "@types/react": "^19.0.8",
+    "@types/react-dom": "^19.0.3",
+    "@types/three": "^0.172.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "tailwindcss": "^4.0.6",
+    "typescript": "^5.7.3",
+    "vite": "^6.1.0"
+  }
+}

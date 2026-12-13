@@ -1,0 +1,169 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --pine-deep: #0d211a;
+    --pine-mid: #163329;
+    --pine-light: #204c3b;
+    --cream-paper: #faf3e6;
+    --cream-warm: #f2e5ce;
+    --berry-red: #c63b32;
+    --berry-dark: #972620;
+    --brass-gold: #e2b055;
+    --brass-bright: #f7d683;
+    --amber-fire: #e8823a;
+    --ink-brown: #2a1d17;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
+  }
+
+  body {
+    background-color: var(--pine-deep);
+    color: var(--cream-paper);
+    overflow-x: hidden;
+  }
+}
+
+.font-display {
+  font-family: "Cormorant Garamond", "Noto Serif SC", Georgia, serif;
+}
+
+.font-mono-retro {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Subtle vintage paper texture card */
+.paper-card {
+  background: linear-gradient(165deg, #fbf5e9 0%, #f3e6cf 100%);
+  color: #2a1d17;
+  box-shadow:
+    0 20px 50px rgba(4, 12, 9, 0.55),
+    inset 0 0 0 1px rgba(139, 98, 52, 0.22),
+    inset 0 0 28px rgba(176, 132, 74, 0.14);
+}
+
+.glass-panel {
+  background: linear-gradient(160deg, rgba(22, 51, 41, 0.78) 0%, rgba(11, 28, 22, 0.86) 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(226, 176, 85, 0.22);
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.42);
+}
+
+.wax-btn {
+  background: linear-gradient(135deg, #d14338 0%, #a92821 100%);
+  color: #faf3e6;
+  box-shadow:
+    0 8px 24px rgba(169, 40, 33, 0.45),
+    inset 0 1px 0 rgba(255, 229, 200, 0.35);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+}
+.wax-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+  box-shadow:
+    0 12px 30px rgba(198, 59, 50, 0.55),
+    inset 0 1px 0 rgba(255, 229, 200, 0.45);
+}
+.wax-btn:active {
+  transform: translateY(0px) scale(0.985);
+}
+
+.gold-btn {
+  background: linear-gradient(135deg, #ecc26c 0%, #c98f32 100%);
+  color: #1f140c;
+  box-shadow:
+    0 8px 24px rgba(226, 176, 85, 0.32),
+    inset 0 1px 0 rgba(255, 248, 225, 0.55);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+}
+.gold-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+
+/* Postage stamp perforated frame */
+.stamp-frame {
+  position: relative;
+  border: 1.5px dashed rgba(198, 59, 50, 0.42);
+}
+
+@keyframes ornament-sway {
+  0%, 100% {
+    transform: translate(-50%, -50%) rotate(-3deg);
+  }
+  50% {
+    transform: translate(-50%, -50%) rotate(3deg);
+  }
+}
+
+@keyframes ornament-sway-hook {
+  0%, 100% {
+    transform: translate(-50%, 0%) rotate(-2.5deg);
+  }
+  50% {
+    transform: translate(-50%, 0%) rotate(2.5deg);
+  }
+}
+
+@keyframes star-pulse {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(1);
+    filter: drop-shadow(0 0 14px rgba(247, 214, 131, 0.85));
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.1);
+    filter: drop-shadow(0 0 26px rgba(255, 232, 160, 1));
+  }
+}
+
+@keyframes float-gentle {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.35; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+
+.animate-sway {
+  animation: ornament-sway 4.4s ease-in-out infinite;
+  transform-origin: 50% 8%;
+}
+
+.animate-sway-hook {
+  animation: ornament-sway-hook 4.8s ease-in-out infinite;
+  transform-origin: 50% 4%;
+}
+
+.animate-star-pulse {
+  animation: star-pulse 2.8s ease-in-out infinite;
+}
+
+.animate-float-gentle {
+  animation: float-gentle 3.8s ease-in-out infinite;
+}
+
+.animate-twinkle {
+  animation: twinkle 2.4s ease-in-out infinite;
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(13, 33, 26, 0.4);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(226, 176, 85, 0.35);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(226, 176, 85, 0.6);
+}

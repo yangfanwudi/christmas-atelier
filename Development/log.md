@@ -1,0 +1,102 @@
+# 开发日志
+
+> 使用规范：每次写代码/改代码后，记录本次修改的版本号、修改的文件、每个文件的修改原因，用于错误追查和追责。
+
+---
+
+## v1.10 - 清理旧副本并推送 GitHub 仓库与域名校验
+
+### 修改的文件
+
+- **.gitignore**：新增屏蔽本地个人文档（`我的想法.txt`、`我自己的各个网站的部署.txt`），防止将服务器部署清单等隐私笔记推送至公开 GitHub 仓库。
+- **根目录旧副本清理**：删除已完整迁入 `Development/` 的 4 个根目录旧副本（`Develop.md`、`Technology.md`、`log.md`、`error.md`），仅保留 `Development/` 唯一真源。
+- **Development/Technology.md**：补充 GitHub 仓库地址 `https://github.com/yangfanwudi/christmas-atelier`。
+
+### 验证要点
+
+- 确认 `git status` 不包含 `.local-data/`、`node_modules/`、`dist/` 及本地个人笔记。
+- 成功推送至 GitHub 仓库 `yangfanwudi/christmas-atelier`（`main` 分支），并复查 `xmas.vocabfan.online` 自定义域名解析与 HTTPS 状态。
+
+---
+
+## v1.9 - Cloudflare Pages + D1 正式部署上线
+
+### 修改的文件
+
+- **wrangler.toml**：填入新建的 Cloudflare D1 数据库 `christmas-atelier-db` 正式 UUID（`eb5e1ec8-b7e7-4d80-a5eb-5150cc2a8543`），并将 `compatibility_date` 更新为 `2026-12-12`。
+- **Development/Technology.md**：补充 v1.9 生产部署配置（D1 UUID、Pages 项目名、公网地址、`xmas.vocabfan.online` CNAME 映射及日常重部署命令）。
+
+### 验证要点
+
+- 云端 D1 数据库 `christmas-atelier-db`（APAC）建表成功，确认 `trees` 与 `ornaments` 表就绪。
+- `wrangler pages deploy dist --project-name=christmas-atelier --branch=main` 成功编译 Functions 并上传全部 31 个静态资源至 `https://christmas-atelier.pages.dev`。
+- 对生产地址 `https://christmas-atelier.pages.dev` 执行全链路真实 API 验收：`GET /`（200）、`GET /api/trees/demo2026`（7 枚挂件）、真实 D1 建树 → 挂满 3 枚挂件触发新剧透券 → 校验未解锁前服务端严格返回 `message: null` → 消耗剧透券实时拆封成功 → 测试脏数据已清空归零。
+- 自定义域名 `xmas.vocabfan.online` 已在 Cloudflare Pages 绑定完毕，等待阿里云 DNS 添加 CNAME 记录生效。
+
+---
+
+## v1.8 - 全流程浏览器实测验收与 3 处视觉细节精修
+
+### 修改的文件
+
+- **src/lib/ornaments.ts**：优化 `TREE_SLOTS`（10 枚松树挂件纵横向间距）与 `FIREPLACE_SLOTS`（壁炉 5 枚铜钩高低错落排布），消除相邻挂件与角标重叠。
+- **src/pages/TreeRoomPage.tsx**：精调树/壁炉挂件贴纸与发件人标签胶囊宽度，增强移动端与桌面端可读性。
+- **src/pages/RisoStudioPage.tsx**：将 5 套 Riso 专色油墨色板调整为双列排布以完整显示中文名称；修正 3D 折叠贺卡翻开时的水平位移与缩放比例，使双页内页完整居中无裁切。
+
+### 验证要点
+
+- 端到端浏览器实测 5 大核心模块全部零报错通过：工坊首页、示范树 `/tree/demo2026`、壁炉袜子墙创建 + 挂满 3 枚挂件解锁剧透券 + 实时拆封 + 9:16 微信二维码海报导出、3D 雪景球 WebGL 摇雪与换摆件、Riso 双色半调与 1-bit Atkinson 3D 折卡/A4 拼版。
+- 复验上述 3 处视觉精修均已完全解决重叠、截断与左缘裁切问题，最终 `npm run build` 与 `tsconfig.functions.json` 均 0 错误通过。
+
+---
+
+## v1.7 - 冬日圣诞工坊首版全功能落盘
+
+### 修改的文件
+
+- **Development/**（目录新建与文档迁入）：按用户指令新建 `Development/` 目录并完整迁入 `Develop.md`（原文未改）、`Technology.md`、`log.md`、`error.md`；更新 `Development/Technology.md` 记录 v1.7 技术细节。
+- **package.json / tsconfig*.json / index.html / vite.config.ts / scripts/run-vite.mjs / wrangler.toml / .gitignore / README.md**：初始化 React 19 + Vite 6 + Tailwind v4 + TypeScript 工程与 Cloudflare Pages + D1 部署配置；新增 `scripts/run-vite.mjs` 解决 Windows 盘符联接（Junction）与系统 `%TEMP%` 权限冲突问题。
+- **public/favicon.svg & public/assets/***：导入定制生成的复古绘本风主视觉插画、3 套圣诞树/壁炉主题背景及 18 枚连通域精准抠图的透明 PNG 圣诞挂件。
+- **migrations/0001_init.sql & functions/api/***：实现 Cloudflare D1 数据表迁移脚本与边缘 Serverless API（建树、服务端硬时间锁读取、主题更新、免登录挂件与限流、集满 3 个提前剧透券拆封、树主删除挂件及 `demo2026` 示范树）。
+- **server/localApiPlugin.ts**：实现与 Cloudflare Pages Functions 同协议的 Vite 本地开发持久化 API 中间件（`.local-data/store.json`），支持免配云端本地完整体验。
+- **src/index.css / src/App.tsx / src/main.tsx / src/components/TopNav.tsx / src/components/SnowfallOverlay.tsx / src/pages/HomePage.tsx**：搭建复古绘本暖光圣诞视觉设计系统、全局 Canvas 飘雪层、顶部导航与音景开关、工坊主橱窗首页。
+- **src/lib/ornaments.ts / src/lib/audioEngine.ts / src/lib/treeApi.ts / src/lib/posterGenerator.ts / src/pages/TreeLandingPage.tsx / src/pages/TreeRoomPage.tsx**：完成主打社交裂变的「匿名圣诞树 / 暖炉壁炉袜子墙」全链路（三皮肤、18 款怪奇+经典挂件、Lv.1-Lv.4 视觉养成、神秘线索、八音盒点歌、剧透券、回信互挂、9:16 微信二维码邀请海报与圣诞成分战报卡）。
+- **src/lib/globeCodec.ts / src/components/SnowGlobeCanvas.tsx / src/pages/SnowGlobePage.tsx**：完成零后端 URL 传礼的 3D 电子雪景球（Three.js 折射玻璃、1600 粒子物理惯性甩雪、手机摇一摇、5 款手作微缩摆件、黄铜铭牌实时刻字、壁炉/八音盒声景与拆礼遮罩）。
+- **src/lib/risoEngine.ts / src/pages/RisoStudioPage.tsx**：完成纯本地「双色孔版 Riso & 1-bit 圣诞明信片工坊」（5 套专色油墨、15°/75° 错角网点与套印错位、Atkinson/Floyd/Bayer 抖动、3D 实体折卡交互预览、A4 单面四折/双拼 300 DPI PDF 导出及封底圣诞树二维码引流）。
+
+### 验证要点
+
+- `tsc -b`、`tsc -p tsconfig.functions.json` 与 `npm run build` 均 0 错误通过（构建耗时 4.33s）。
+- 本地 Vite 开发服务器（`npm run dev`）启动与热加载已验证正常；完整浏览器 UI 交互验收因用户临时外出已暂停，待用户回到电脑后继续。
+
+---
+
+## v1.6 - 文档模板完善
+
+### 修改的文件
+
+- **Develop.md**：修正笔误（Iog.md→log.md、Development 大小写统一）；补充版本号规则、Technology.md 缺失处理、冲突裁决、落盘确认、错误编号等附则；第 1 条保留原文并增加授权修订例外。
+
+- **error.md**：完善错误记录模板结构（错误编号、现象、根因、解决方案、预防措施、关联日志字段），明确"改代码前必读"规范。
+
+- **log.md**：完善开发日志模板结构，补充使用规范说明与字段定义。
+
+### 验证要点
+
+- 模板字段覆盖 Develop.md 要求（版本号/修改文件/修改原因/追查追责）。
+
+- 与 Develop.md 中 error.md、log.md 的用途描述一致。
+
+- 路径、版本号、文件名笔误已统一。
+
+---
+
+## v1.5 - 细微修改
+
+### 修改的文件
+
+（待补充）
+
+### 验证要点
+
+（待补充）
